@@ -1,3 +1,6 @@
+require("dotenv").config();
+const aiRoutes = require("./routes/aiRoutes");
+
 const cors = require("cors");
 const Enquiry = require("./models/Enquiry");
 
@@ -24,7 +27,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api/enquiries", enquiryRoutes);
-
+app.use("/api/ai", aiRoutes);
 app.get("/", (req, res) => {
   res.send("SD Enterprises Backend Running");
 });
